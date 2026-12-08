@@ -68,9 +68,24 @@ loads its pack; the first line of every answer says which product is active.
 plugins/roman-in-your-pocket-example/
   .claude-plugin/plugin.json             name, version
   skills/product-layer/SKILL.md          the product's names: how the critic finds the pack
-  skills/product-layer/product.md        the layer: sources, voice, components, patterns, hard rules,
-                                         motion, exceptions, design-file mechanics, known drift
+  skills/product-layer/product.md        the layer, §0–§10: sources (where is what in the design tool,
+                                         where the component docs are and how to run them, tokens),
+                                         voice, components, patterns, hard rules, motion, exceptions,
+                                         design-file mechanics, known drift
   skills/product-layer/design-decisions.md   the decisions log, grown by reviews
+  skills/product-layer/source.json       optional: the repository and commit the pack follows
+  skills/product-layer/knowledge/        optional: copies of the product's own long documents
+                                         (design-file map, token values, components, flows)
+```
+
+Every pack keeps this shape, and `product.md` keeps its sections under the same numbers, so
+whoever knows one pack can read another. Keep all your products' packs in this one repository.
+The standard: `products/README.md` · The pack standard in the critic's repository. Two of the
+critic's scripts keep packs in order (run them from a checkout of the critic):
+
+```bash
+python3 scripts/check_pack.py <this repository>                    # every pack follows the standard
+python3 scripts/sync_pack.py <pack folder> --source <checkout>     # refresh a pack from its design-system repository
 ```
 
 Updating a pack: commit, bump `version` in its `plugin.json`, and teammates run
